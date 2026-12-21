@@ -529,7 +529,10 @@ async function main() {
     if (!clientId) {
       throw new Error('Variable d’environnement GOOGLE_CLIENT_ID manquante pour --oauth.');
     }
-    const allowedEmail = process.env.ALLOWED_EMAIL || 'artiste.cuervo@gmail.com';
+    const allowedEmail = process.env.ALLOWED_EMAIL;
+    if (!allowedEmail) {
+      throw new Error('Variable d’environnement ALLOWED_EMAIL manquante pour --oauth.');
+    }
     const tokenData = await acquireOAuthAccessToken(clientId, allowedEmail);
     const oauth2Client = new google.auth.OAuth2();
     oauth2Client.setCredentials({ access_token: tokenData.access_token });
