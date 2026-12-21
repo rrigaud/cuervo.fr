@@ -1,0 +1,58 @@
+name: Publier cuervo.fr depuis Google Drive
+
+on:
+  schedule:
+    - cron: '*/20 * * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Forcer la synchronisation même sans nouvelle demande'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-cuervo
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Configurer Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      - name: Synchroniser le catalogue depuis Google Drive
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          DRIVE_FOLDER_ID: ${{ secrets.DRIVE_FOLDER_ID }}
+        run: |
+          if [ "${{ inputs.force }}" = "true" ]; then
+            node scripts/sync-drive.mjs --force
+          else
+            node scripts/sync-drive.mjs
+          fi
+
+      - name: Commiter et publier les modifications
+        run: |
+          if [ -n "$(git status --porcelain data.json assets/images/webp .github/last-published.txt .github/image-cache.json)" ]; then
+            git config user.name "Atelier Cuervo Bot"
+            git config user.email "bot@cuervo.fr"
+            git add data.json assets/images/webp .github/last-published.txt .github/image-cache.json
+            git commit -m "chore: publication du catalogue depuis Google Drive"
+            git push origin master
+          else
+            echo "Aucune modification à commiter."
+          fi

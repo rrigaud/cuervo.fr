@@ -1,4 +1,19 @@
+# OS & editor files
+.DS_Store
+tableaux/.DS_Store
+*.swp
+*.swo
 
-tableaux/\.DS_Store
+# Node dependencies
+node_modules/
 
-\.DS_Store
+# Secrets & local env
+.env
+.env.*
+*.key.json
+*service-account*.json
+credentials*.json
+
+# Temporary migration / build previews
+scripts/.tmp-*.json
+.tmp-clone/

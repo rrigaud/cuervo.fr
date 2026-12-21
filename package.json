@@ -1,0 +1,20 @@
+{
+  "name": "cuervo-fr",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Site vitrine et administration atelier de l'artiste peintre Cuervo (cuervo.fr)",
+  "type": "module",
+  "scripts": {
+    "migrate:dry-run": "node scripts/migrate-existing.mjs --dry-run",
+    "migrate": "node scripts/migrate-existing.mjs",
+    "sync": "node scripts/sync-drive.mjs",
+    "sync:force": "node scripts/sync-drive.mjs --force"
+  },
+  "dependencies": {
+    "googleapis": "^144.0.0",
+    "sharp": "^0.33.5"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

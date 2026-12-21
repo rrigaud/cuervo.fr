@@ -1,31 +1,393 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-    <head>
-        <link href='https://fonts.googleapis.com/css?family=Jaldi|Roboto+Condensed' rel='stylesheet' type='text/css'>
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta charset="utf-8">
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.4.0/animate.css">
-        <link rel="stylesheet" href="css/style.css">
-    </head>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Cuervo — Peintures &amp; Techniques mixtes</title>
+  <meta name="description" content="Galerie des œuvres de l'artiste peintre Cuervo (Marseille) : techniques mixtes sur châssis et papier, série Motos (1995–2000)." />
+  <meta name="theme-color" content="#faf9f6" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#app-main">Aller au contenu</a>
 
-    <body>
+  <!-- Header supérieur (compact sur mobile, navigation complète sur desktop) -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#/" data-route="home" aria-label="Cuervo — Accueil">
+        <span class="brand-name" id="brand-name">Cuervo</span>
+      </a>
 
-        <app></app>
-        <!-- include the tag -->
-        <script type="riot/tag" src="app.html"></script>
-        <!-- include riot.js -->
-        <script src="js/riot+compiler.min.js"></script>
-		<!-- include wow.min.js -->
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/wow/1.1.2/wow.min.js"></script>
-        <!-- include tableaux.js -->
-        <script src="tableaux/tableaux.js"></script>
-        <!-- include cuervo.js -->
-        <script src="cuervo.js"></script>
-        <!-- mount the tag -->
-        <script>
-        	riot.mount('app')
-        	new WOW().init();
-        </script>
+      <nav class="desktop-nav" aria-label="Navigation principale">
+        <a href="#/" class="nav-link" data-route="home">Accueil</a>
+        <a href="#/galerie" class="nav-link" data-route="gallery">Galerie</a>
+        <a href="#/a-propos" class="nav-link" data-route="about">À propos</a>
+        <a href="#/contact" class="nav-link" data-route="contact">Contact</a>
+      </nav>
 
-    </body>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="header-search-btn" aria-label="Rechercher une œuvre">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="16.5" y1="16.5" x2="21" y2="21" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Barre de recherche déroulante -->
+    <div class="search-drawer" id="search-drawer" hidden>
+      <div class="search-drawer-inner">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <line x1="16.5" y1="16.5" x2="21" y2="21" />
+        </svg>
+        <input
+          id="global-search-input"
+          type="search"
+          placeholder="Titre, année, format, support…"
+          autocomplete="off"
+          enterkeyhint="search"
+          aria-label="Rechercher une œuvre"
+        />
+        <button type="button" class="search-clear" id="search-clear-btn" aria-label="Effacer" hidden>×</button>
+        <button type="button" class="search-cancel" id="search-cancel-btn">Fermer</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-main" class="app-main">
+    <!-- ==================== VUE 1 : ACCUEIL ==================== -->
+    <section class="view view-home" id="view-home" aria-label="Accueil">
+      <div class="home-hero">
+        <div class="home-hero-media">
+          <button type="button" class="hero-art-btn" id="hero-art-btn" aria-label="Ouvrir l'œuvre mise en avant">
+            <div class="hero-art-frame" id="hero-art-frame">
+              <img id="hero-art-img" src="" alt="" decoding="async" fetchpriority="high" />
+            </div>
+            <span class="hero-art-caption" id="hero-art-caption"></span>
+          </button>
+        </div>
+
+        <div class="home-hero-copy">
+          <p class="eyebrow" id="home-eyebrow">Galerie en ligne</p>
+          <h1 class="home-title" id="home-title">Cuervo</h1>
+          <p class="home-lead">
+            Visions volées à un univers ludique et coloré — techniques mixtes, collages, huiles et pastels.
+          </p>
+          <p class="home-meta" id="home-meta"></p>
+          <div class="home-cta-row">
+            <a href="#/galerie" class="btn-primary" data-route="gallery">Explorer la galerie</a>
+            <a href="#/a-propos" class="btn-outline" data-route="about">L’artiste</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Accès visuel aux séries -->
+      <section class="home-block" aria-labelledby="series-heading">
+        <div class="home-block-head">
+          <p class="eyebrow">Collections</p>
+          <h2 class="block-title" id="series-heading">Deux univers</h2>
+        </div>
+        <div class="series-cards" id="home-series-cards"></div>
+      </section>
+
+      <!-- Carrousel horizontal tactile : dernières œuvres -->
+      <section class="home-block" aria-labelledby="recent-heading">
+        <div class="home-block-head home-block-head-row">
+          <div>
+            <p class="eyebrow">Sélection</p>
+            <h2 class="block-title" id="recent-heading">Œuvres récentes</h2>
+          </div>
+          <a href="#/galerie" class="text-link" data-route="gallery">Tout voir →</a>
+        </div>
+        <div class="h-carousel" id="home-recent-carousel" role="region" aria-label="Œuvres récentes"></div>
+      </section>
+
+      <!-- Teaser À propos / Contact -->
+      <section class="home-block home-artist-teaser" aria-label="À propos de l'artiste">
+        <div class="teaser-inner">
+          <p class="teaser-quote" id="home-teaser-quote"></p>
+          <div class="teaser-actions">
+            <a href="#/a-propos" class="text-link" data-route="about">Lire la biographie →</a>
+            <a href="#/contact" class="text-link" data-route="contact">Écrire à l’atelier →</a>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== VUE 2 : GALERIE ==================== -->
+    <section class="view view-gallery" id="view-gallery" aria-label="Galerie des œuvres" hidden>
+      <!-- Barre d'outils compacte sticky -->
+      <div class="gallery-toolbar" id="gallery-toolbar">
+        <div class="toolbar-inner">
+          <!-- Puces série visibles sur desktop -->
+          <div class="desktop-series-pills" id="desktop-series-pills" role="tablist" aria-label="Séries"></div>
+
+          <div class="toolbar-controls">
+            <button type="button" class="toolbar-btn" id="open-filters-btn" aria-haspopup="dialog" aria-controls="filter-sheet">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <line x1="4" y1="6" x2="20" y2="6" />
+                <line x1="7" y1="12" x2="17" y2="12" />
+                <line x1="10" y1="18" x2="14" y2="18" />
+              </svg>
+              <span>Filtrer</span>
+              <span class="filter-badge" id="filter-badge" hidden></span>
+            </button>
+
+            <span class="toolbar-count" id="gallery-count" aria-live="polite"></span>
+
+            <button type="button" class="toolbar-btn toolbar-view-btn" id="view-mode-btn" aria-label="Changer l'affichage" title="Grande vue / Mosaïque">
+              <svg id="view-mode-icon-grid" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="4" y="4" width="7" height="7" rx="1" />
+                <rect x="13" y="4" width="7" height="7" rx="1" />
+                <rect x="4" y="13" width="7" height="7" rx="1" />
+                <rect x="13" y="13" width="7" height="7" rx="1" />
+              </svg>
+              <svg id="view-mode-icon-single" viewBox="0 0 24 24" aria-hidden="true" hidden>
+                <rect x="4" y="4" width="16" height="10" rx="1" />
+                <line x1="4" y1="18" x2="16" y2="18" />
+              </svg>
+              <span class="view-mode-label" id="view-mode-label">Grande</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Puces de filtres actifs (uniquement quand un filtre est appliqué) -->
+        <div class="active-chips" id="active-chips" hidden></div>
+      </div>
+
+      <!-- Bandeau contextuel de série -->
+      <div class="series-banner" id="series-banner" hidden>
+        <span class="series-banner-period" id="series-banner-period"></span>
+        <p class="series-banner-desc" id="series-banner-desc"></p>
+      </div>
+
+      <!-- Grille masonry complète (sans scroll infini) -->
+      <div class="gallery-wrap">
+        <div class="gallery-grid" id="gallery-grid"></div>
+        <div class="empty-state" id="empty-state" hidden>
+          <p>Aucune œuvre ne correspond à ces critères.</p>
+          <button type="button" class="btn-outline" id="empty-reset-btn">Voir toute la galerie</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VUE 3 : À PROPOS ==================== -->
+    <section class="view view-about" id="view-about" aria-labelledby="about-heading" hidden>
+      <div class="about-inner">
+        <div class="about-portrait-col" id="about-portrait-col">
+          <figure class="portrait-frame">
+            <img id="artist-portrait" src="" alt="Portrait de l'artiste Cuervo" loading="lazy" />
+          </figure>
+        </div>
+        <div class="about-text-col">
+          <p class="eyebrow">L’artiste</p>
+          <h1 class="page-title" id="about-heading">À propos de Cuervo</h1>
+          <div class="bio-paragraphs" id="bio-paragraphs"></div>
+          <div class="series-timeline" id="series-timeline"></div>
+          <div class="about-cta">
+            <a href="#/galerie" class="btn-primary" data-route="gallery">Explorer la galerie</a>
+            <a href="#/contact" class="btn-outline" data-route="contact">Contacter l’atelier</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VUE 4 : CONTACT ==================== -->
+    <section class="view view-contact" id="view-contact" aria-labelledby="contact-heading" hidden>
+      <div class="contact-inner">
+        <p class="eyebrow">Acquisitions &amp; renseignements</p>
+        <h1 class="page-title" id="contact-heading">Écrire à l’atelier</h1>
+        <p class="contact-lead">
+          Une œuvre vous touche, vous souhaitez connaître sa disponibilité, son prix ou organiser une visite d’atelier ?
+        </p>
+        <div class="contact-actions">
+          <a class="btn-primary" id="contact-mailto" href="mailto:bea@cuervo.fr">bea@cuervo.fr</a>
+          <button type="button" class="btn-outline" id="copy-email-btn">Copier l’adresse</button>
+        </div>
+        <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite"></p>
+
+        <div class="contact-divider"></div>
+
+        <div class="contact-secondary">
+          <button type="button" class="btn-text" id="share-site-btn">Partager cuervo.fr</button>
+          <span aria-hidden="true">·</span>
+          <a href="atelier/" class="btn-text">Espace Atelier</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>© <span id="footer-year"></span> Cuervo</p>
+        <div class="footer-links">
+          <a id="footer-email" href="mailto:bea@cuervo.fr">bea@cuervo.fr</a>
+          <span aria-hidden="true">·</span>
+          <a href="atelier/">Atelier</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Barre de navigation basse Mobile-First (accessible au pouce) -->
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Navigation mobile">
+    <a href="#/" class="bottom-nav-item" data-route="home">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1z" />
+      </svg>
+      <span>Accueil</span>
+    </a>
+    <a href="#/galerie" class="bottom-nav-item" data-route="gallery">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3.5" y="3.5" width="7" height="7" rx="1" />
+        <rect x="13.5" y="3.5" width="7" height="7" rx="1" />
+        <rect x="3.5" y="13.5" width="7" height="7" rx="1" />
+        <rect x="13.5" y="13.5" width="7" height="7" rx="1" />
+      </svg>
+      <span>Galerie</span>
+    </a>
+    <a href="#/a-propos" class="bottom-nav-item" data-route="about">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="8" r="3.8" />
+        <path d="M4.5 20c0-3.8 3.4-6.2 7.5-6.2s7.5 2.4 7.5 6.2" />
+      </svg>
+      <span>À propos</span>
+    </a>
+    <a href="#/contact" class="bottom-nav-item" data-route="contact">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="14" rx="2" />
+        <polyline points="3.5,6.5 12,13 20.5,6.5" />
+      </svg>
+      <span>Contact</span>
+    </a>
+  </nav>
+
+  <!-- Tiroir de filtres (Bottom Sheet tactile) -->
+  <div class="sheet-backdrop" id="filter-backdrop" hidden>
+    <div class="bottom-sheet" id="filter-sheet" role="dialog" aria-modal="true" aria-labelledby="filter-sheet-title">
+      <div class="sheet-grab" id="filter-sheet-grab" aria-hidden="true"><span></span></div>
+      <div class="sheet-header">
+        <h2 id="filter-sheet-title">Filtrer &amp; trier</h2>
+        <button type="button" class="icon-btn" id="filter-close-btn" aria-label="Fermer">
+          <svg viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18" /><line x1="18" y1="6" x2="6" y2="18" /></svg>
+        </button>
+      </div>
+
+      <div class="sheet-body">
+        <div class="filter-group">
+          <h3>Série</h3>
+          <div class="chip-grid" id="sheet-series-chips"></div>
+        </div>
+        <div class="filter-group">
+          <h3>Disponibilité</h3>
+          <div class="chip-grid" id="sheet-status-chips"></div>
+        </div>
+        <div class="filter-group">
+          <h3>Support</h3>
+          <div class="chip-grid" id="sheet-support-chips"></div>
+        </div>
+        <div class="filter-group">
+          <h3>Tri</h3>
+          <div class="chip-grid" id="sheet-sort-chips"></div>
+        </div>
+      </div>
+
+      <div class="sheet-footer">
+        <button type="button" class="btn-outline" id="sheet-reset-btn">Réinitialiser</button>
+        <button type="button" class="btn-primary" id="sheet-apply-btn">Voir les œuvres</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Visionneuse plein écran tactile (swipe, pinch-zoom, double-tap, swipe-down, fiche rétractable) -->
+  <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vw-title" hidden>
+    <div class="vw-topbar" id="vw-topbar">
+      <span class="vw-counter" id="vw-counter"></span>
+      <div class="vw-tools">
+        <button type="button" class="icon-btn vw-zoom-btn" id="vw-zoom-out" aria-label="Dézoomer">
+          <svg viewBox="0 0 24 24"><line x1="6" y1="12" x2="18" y2="12" /></svg>
+        </button>
+        <span class="vw-zoom-label" id="vw-zoom-label">100 %</span>
+        <button type="button" class="icon-btn vw-zoom-btn" id="vw-zoom-in" aria-label="Zoomer">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="6" x2="12" y2="18" /><line x1="6" y1="12" x2="18" y2="12" /></svg>
+        </button>
+        <button type="button" class="icon-btn" id="vw-share-btn" aria-label="Partager cette œuvre" title="Partager">
+          <svg viewBox="0 0 24 24">
+            <path d="M12 3v12" />
+            <polyline points="7.5 7.5 12 3 16.5 7.5" />
+            <path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" />
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="vw-close-btn" aria-label="Fermer">
+          <svg viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18" /><line x1="18" y1="6" x2="6" y2="18" /></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="vw-layout">
+      <div class="vw-stage" id="vw-stage">
+        <button type="button" class="vw-arrow vw-prev" id="vw-prev" aria-label="Œuvre précédente">
+          <svg viewBox="0 0 24 24"><polyline points="15 5 8 12 15 19" /></svg>
+        </button>
+
+        <div class="vw-canvas" id="vw-canvas">
+          <img class="vw-image" id="vw-image" src="" alt="" draggable="false" />
+          <div class="vw-loader" id="vw-loader" aria-hidden="true"></div>
+        </div>
+
+        <button type="button" class="vw-arrow vw-next" id="vw-next" aria-label="Œuvre suivante">
+          <svg viewBox="0 0 24 24"><polyline points="9 5 16 12 9 19" /></svg>
+        </button>
+
+        <p class="vw-gesture-hint" id="vw-gesture-hint" hidden>Glissez pour feuilleter · Pincez ou touchez 2× pour zoomer</p>
+      </div>
+
+      <!-- Fiche œuvre : dockée à droite sur desktop, tiroir rétractable en bas sur mobile -->
+      <aside class="vw-sheet" id="vw-sheet" aria-label="Détails de l’œuvre">
+        <button type="button" class="vw-sheet-handle" id="vw-sheet-handle" aria-expanded="false" aria-controls="vw-sheet-content">
+          <span class="vw-grab-bar" aria-hidden="true"></span>
+          <div class="vw-mini-info">
+            <div class="vw-mini-title-row">
+              <span class="status-dot" id="vw-mini-dot" aria-hidden="true"></span>
+              <span class="vw-mini-title" id="vw-mini-title"></span>
+            </div>
+            <span class="vw-mini-meta" id="vw-mini-meta"></span>
+          </div>
+          <span class="vw-sheet-chevron" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><polyline points="6 15 12 9 18 15" /></svg>
+          </span>
+        </button>
+
+        <div class="vw-sheet-content" id="vw-sheet-content">
+          <div class="vw-status-line" id="vw-status-line"></div>
+          <h2 class="vw-title" id="vw-title"></h2>
+          <p class="vw-series" id="vw-series"></p>
+          <dl class="vw-specs" id="vw-specs"></dl>
+          <p class="vw-price" id="vw-price" hidden></p>
+          <p class="vw-description" id="vw-description" hidden></p>
+          <div class="vw-details-thumbs" id="vw-details-thumbs" hidden></div>
+          <div class="vw-cta">
+            <a class="btn-primary" id="vw-inquire" href="mailto:bea@cuervo.fr">
+              Écrire à propos de cette œuvre
+            </a>
+            <button type="button" class="btn-outline" id="vw-sheet-share">Partager cette œuvre</button>
+          </div>
+          <p class="vw-ref" id="vw-ref"></p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Toast discret pour confirmations (copié, partagé) -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="assets/js/app.js"></script>
+</body>
 </html>
