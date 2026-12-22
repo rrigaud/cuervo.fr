@@ -182,14 +182,18 @@ function buildCatalogue(rawArtworks, bio) {
     // le premier prix rencontré pour un tuple (série, support, format) est le tarif le plus récent.
     if (price !== null && widthCm !== null && heightCm !== null) {
       const ruleKey = `${parsedRef.series}|${parsedRef.support}|${widthCm}x${heightCm}`;
-      if (!pricingMap.has(ruleKey)) {
+      const existing = pricingMap.get(ruleKey);
+      if (!existing) {
         pricingMap.set(ruleKey, {
           series: parsedRef.series,
           support: parsedRef.support,
           widthCm,
           heightCm,
-          price
+          price,
+          count: 1
         });
+      } else {
+        existing.count += 1;
       }
     }
 
@@ -246,13 +250,22 @@ function buildCatalogue(rawArtworks, bio) {
     );
   }
 
-  const pricingRules = [...pricingMap.values()].sort(
-    (a, b) =>
-      a.series.localeCompare(b.series) ||
-      a.support.localeCompare(b.support) ||
-      a.widthCm - b.widthCm ||
-      a.heightCm - b.heightCm
-  );
+  const pricingRules = [...pricingMap.values()]
+    .filter(
+      (r) =>
+        r.series === 'techniques-mixtes' &&
+        r.count >= 3 &&
+        r.widthCm % 5 === 0 &&
+        r.heightCm % 5 === 0
+    )
+    .map(({ count: _count, ...rule }) => rule)
+    .sort(
+      (a, b) =>
+        a.series.localeCompare(b.series) ||
+        a.support.localeCompare(b.support) ||
+        a.widthCm - b.widthCm ||
+        a.heightCm - b.heightCm
+    );
 
   const catalogue = {
     schemaVersion: 1,

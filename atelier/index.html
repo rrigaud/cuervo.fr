@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Atelier Cuervo — Administration</title>
+  <meta name="theme-color" content="#faf9f6" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Atelier Cuervo" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png" />
+  <link rel="icon" type="image/png" sizes="180x180" href="icon-180.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+  <!-- ==================== ÉCRAN DE CONNEXION ==================== -->
+  <section class="auth-screen" id="auth-screen">
+    <div class="auth-card">
+      <div class="auth-monogram" aria-hidden="true">C</div>
+      <h1 class="auth-title">Atelier Cuervo</h1>
+      <p class="auth-subtitle">
+        Gérez vos tableaux, vos prix et publiez vos nouveautés sur <strong>cuervo.fr</strong> directement depuis votre iPad.
+      </p>
+
+      <button type="button" class="btn-primary btn-lg btn-block" id="login-btn">
+        <svg viewBox="0 0 24 24" class="btn-icon" aria-hidden="true">
+          <path d="M12 22a10 10 0 1 1 0-20 9.6 9.6 0 0 1 6.7 2.6l-2.8 2.8A5.8 5.8 0 0 0 12 5.9a6.1 6.1 0 1 0 5.7 8.2H12v-3.9h9.8c.1.6.2 1.2.2 2A10 10 0 0 1 12 22z" fill="currentColor" stroke="none"/>
+        </svg>
+        Se connecter avec Google
+      </button>
+
+      <button type="button" class="btn-outline btn-block auth-demo-btn" id="demo-btn">
+        Essayer en mode démo (local)
+      </button>
+      <p class="auth-hint">
+        Le mode démo charge les vraies œuvres en local sans rien modifier sur Google Drive.
+      </p>
+
+      <p class="auth-error" id="auth-error" role="alert" hidden></p>
+
+      <a href="../" class="auth-back">← Retour à la galerie publique</a>
+    </div>
+  </section>
+
+  <!-- ==================== APPLICATION PRINCIPALE ==================== -->
+  <div class="app-shell" id="app-shell" hidden>
+    <!-- Bandeau mode démo -->
+    <div class="demo-banner" id="demo-banner" hidden>
+      <span><strong>Mode démo :</strong> vos essais restent uniquement dans ce navigateur (Google Drive intact).</span>
+      <button type="button" class="demo-reset-btn" id="demo-reset-btn">Réinitialiser</button>
+    </div>
+
+    <!-- Header fixe -->
+    <header class="app-header">
+      <div class="header-left">
+        <span class="app-brand">Atelier</span>
+        <span class="sync-pill" id="sync-pill" data-state="saved">Synchronisé</span>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn-publish" id="publish-btn">
+          <svg viewBox="0 0 24 24" class="btn-icon" aria-hidden="true">
+            <path d="M12 16V4" />
+            <polyline points="7 9 12 4 17 9" />
+            <path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3" />
+          </svg>
+          <span>Publier sur cuervo.fr</span>
+        </button>
+        <button type="button" class="icon-btn" id="logout-btn" title="Déconnexion" aria-label="Déconnexion">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+            <polyline points="16 17 21 12 16 7" />
+            <line x1="21" y1="12" x2="9" y2="12" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Navigation principale (2 onglets simples) -->
+    <nav class="app-tabs" role="tablist" aria-label="Sections">
+      <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="artworks">
+        Œuvres <span class="tab-count" id="tab-artworks-count">0</span>
+      </button>
+      <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="site">
+        Site &amp; bio
+      </button>
+      <div class="tab-spacer"></div>
+      <a href="../" target="_blank" rel="noopener" class="view-site-link">Voir le site ↗</a>
+    </nav>
+
+    <!-- Onglet 1 : Œuvres -->
+    <main class="app-main" id="panel-artworks">
+      <!-- En-tête de liste épuré -->
+      <section class="artworks-head" aria-label="Actions rapides">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="16.5" y1="16.5" x2="21" y2="21" />
+          </svg>
+          <input type="search" id="admin-search" placeholder="Titre, réf., année, note…" autocomplete="off" />
+        </div>
+
+        <button type="button" class="btn-primary btn-add-artwork" id="add-artwork-btn">
+          <svg viewBox="0 0 24 24" class="btn-icon" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <line x1="5" y1="12" x2="19" y2="12" />
+          </svg>
+          Nouvelle œuvre
+        </button>
+      </section>
+
+      <!-- Filtres rapides (séries générées dynamiquement) -->
+      <section class="list-toolbar">
+        <div class="filter-row" id="admin-filter-row" role="group" aria-label="Filtres rapides"></div>
+      </section>
+
+      <p class="list-hint" id="list-hint"></p>
+
+      <!-- Liste des œuvres -->
+      <div class="artwork-list" id="artwork-list"></div>
+
+      <div class="list-empty" id="list-empty" hidden>
+        <p>Aucune œuvre trouvée pour cette recherche.</p>
+      </div>
+    </main>
+
+    <!-- Onglet 2 : Site, Bio & Tarifs -->
+    <main class="app-main" id="panel-site" hidden>
+      <form class="site-form" id="site-form">
+        <section class="form-card">
+          <h2>Réglages généraux</h2>
+
+          <label class="switch-row" for="site-show-prices">
+            <div>
+              <strong>Afficher les prix publiquement</strong>
+              <span>Si désactivé, les visiteurs verront uniquement le statut et le bouton pour vous écrire.</span>
+            </div>
+            <span class="switch">
+              <input type="checkbox" id="site-show-prices" />
+              <span class="switch-track"></span>
+            </span>
+          </label>
+
+          <div class="field-grid">
+            <label class="field">
+              <span>Nom d’artiste</span>
+              <input type="text" id="site-artist-name" required />
+            </label>
+            <label class="field">
+              <span>Email de contact public</span>
+              <input type="email" id="site-email" required />
+            </label>
+          </div>
+        </section>
+
+        <section class="form-card">
+          <div class="card-head-row">
+            <div>
+              <h2>Œuvre à la une sur l’accueil</h2>
+              <p class="card-desc">Le tableau affiché en grand dès l’ouverture de cuervo.fr.</p>
+            </div>
+          </div>
+          <div class="hero-picker-card" id="site-hero-card">
+            <div class="hero-picker-thumb">
+              <img id="site-hero-img" src="" alt="" hidden />
+            </div>
+            <div class="hero-picker-info">
+              <strong id="site-hero-title">Automatique</strong>
+              <span id="site-hero-mode">L’œuvre la plus récente est affichée.</span>
+            </div>
+            <div class="hero-picker-actions">
+              <button type="button" class="btn-outline btn-sm" id="site-hero-choose-btn">Choisir…</button>
+              <button type="button" class="btn-text-sm" id="site-hero-auto-btn" hidden>Passer en auto</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="form-card">
+          <div class="card-head-row">
+            <h2>Biographie</h2>
+            <button type="button" class="btn-outline btn-sm" id="add-bio-btn">+ Ajouter un paragraphe</button>
+          </div>
+          <div class="bio-editor" id="bio-editor"></div>
+        </section>
+
+        <section class="form-card">
+          <div class="card-head-row">
+            <div>
+              <h2>Séries / Collections</h2>
+              <p class="card-desc">Organisez vos périodes ou thèmes (affichés dans les filtres et sur l’accueil).</p>
+            </div>
+            <button type="button" class="btn-outline btn-sm" id="add-series-btn">+ Nouvelle série</button>
+          </div>
+          <div class="series-editor" id="series-editor"></div>
+        </section>
+
+        <section class="form-card">
+          <div class="card-head-row">
+            <div>
+              <h2>Techniques</h2>
+              <p class="card-desc">Liste normalisée sélectionnable dans chaque fiche œuvre (évite les fautes ou doublons).</p>
+            </div>
+            <button type="button" class="btn-outline btn-sm" id="add-technique-btn">+ Technique</button>
+          </div>
+          <div class="taxonomy-editor" id="techniques-editor"></div>
+        </section>
+
+        <section class="form-card">
+          <div class="card-head-row">
+            <div>
+              <h2>Supports</h2>
+              <p class="card-desc">Liste normalisée des supports (ex. Châssis, Papier, Toile…).</p>
+            </div>
+            <button type="button" class="btn-outline btn-sm" id="add-support-btn">+ Support</button>
+          </div>
+          <div class="taxonomy-editor" id="supports-editor"></div>
+        </section>
+
+        <section class="form-card">
+          <div class="card-head-row">
+            <div>
+              <h2>Grille de tarifs indicative</h2>
+              <p class="card-desc">Utilisée pour vous suggérer automatiquement le prix quand vous ajoutez un tableau.</p>
+            </div>
+            <button type="button" class="btn-outline btn-sm" id="add-rule-btn">+ Tarif</button>
+          </div>
+          <div class="rules-header" aria-hidden="true">
+            <span>Série</span><span>Support</span><span>Larg.</span><span>Haut.</span><span>Prix (€)</span><span></span>
+          </div>
+          <div class="rules-editor" id="rules-editor"></div>
+        </section>
+
+        <div class="site-save-bar">
+          <button type="submit" class="btn-primary btn-lg">Enregistrer les réglages du site</button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <!-- ==================== MODALE AJOUT / ÉDITION D'ŒUVRE ==================== -->
+  <div class="modal-backdrop" id="editor-backdrop" hidden>
+    <div class="editor-modal" role="dialog" aria-modal="true" aria-labelledby="editor-title">
+      <div class="editor-header">
+        <h2 id="editor-title">Modifier l’œuvre</h2>
+        <button type="button" class="icon-btn" id="editor-close-btn" aria-label="Fermer">
+          <svg viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18" /><line x1="18" y1="6" x2="6" y2="18" /></svg>
+        </button>
+      </div>
+
+      <form class="editor-body" id="editor-form">
+        <!-- Photo principale -->
+        <div class="photo-section">
+          <div class="photo-preview" id="editor-photo-preview">
+            <img id="editor-photo-img" src="" alt="Aperçu du tableau" hidden />
+            <div class="photo-placeholder" id="editor-photo-placeholder">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <circle cx="8.5" cy="10" r="1.5" />
+                <path d="M21 15l-5-5L5 19" />
+              </svg>
+              <span>Aucune photo</span>
+            </div>
+          </div>
+          <div class="photo-actions">
+            <div class="photo-btn-row">
+              <label class="btn-outline btn-sm file-btn">
+                <input type="file" id="editor-file-input" accept="image/*" hidden />
+                <svg viewBox="0 0 24 24" class="btn-icon" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <circle cx="8.5" cy="10" r="1.5" />
+                  <path d="M21 15l-5-5L5 19" />
+                </svg>
+                <span>Photothèque</span>
+              </label>
+              <label class="btn-outline btn-sm file-btn">
+                <input type="file" id="editor-camera-input" accept="image/*" capture="environment" hidden />
+                <svg viewBox="0 0 24 24" class="btn-icon" aria-hidden="true">
+                  <path d="M4 8h3l2-3h6l2 3h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z" />
+                  <circle cx="12" cy="13" r="3.5" />
+                </svg>
+                <span>Appareil photo</span>
+              </label>
+            </div>
+            <button type="button" class="btn-outline btn-sm btn-block" id="editor-crop-btn" hidden>
+              <svg viewBox="0 0 24 24" class="btn-icon" aria-hidden="true">
+                <path d="M6 2v14a2 2 0 0 0 2 2h14" />
+                <path d="M18 22V8a2 2 0 0 0-2-2H2" />
+              </svg>
+              Recadrer / pivoter la photo
+            </button>
+            <p class="photo-hint" id="editor-photo-info">Compression auto (max 2000 px, JPEG 90 %). Miniatures générées à la publication.</p>
+          </div>
+        </div>
+
+        <!-- Informations principales -->
+        <div class="fields-col">
+          <label class="field">
+            <span>Titre du tableau *</span>
+            <input type="text" id="ed-title" required placeholder="Ex. Les Jardins suspendus" />
+          </label>
+
+          <div class="field-grid">
+            <label class="field">
+              <span>Série</span>
+              <select id="ed-series"></select>
+            </label>
+            <label class="field">
+              <span>Technique</span>
+              <select id="ed-technique"></select>
+            </label>
+          </div>
+
+          <div class="field-grid">
+            <label class="field">
+              <span>Support</span>
+              <select id="ed-support"></select>
+            </label>
+            <label class="field">
+              <span>Référence d’atelier</span>
+              <div class="ref-input-group">
+                <input type="text" id="ed-reference" readonly placeholder="Ex. TMIX-C-2026-12-01" />
+                <button type="button" class="ref-mode-btn icon-only" id="ed-ref-mode-btn" aria-label="Modifier manuellement la référence" title="Modifier manuellement la référence">
+                  <svg viewBox="0 0 24 24" class="ref-icon-edit" aria-hidden="true">
+                    <path d="M12 20h9" />
+                    <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+                  </svg>
+                  <svg viewBox="0 0 24 24" class="ref-icon-auto" aria-hidden="true" hidden>
+                    <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                    <polyline points="3 3 3 8 8 8" />
+                  </svg>
+                </button>
+              </div>
+              <small class="field-hint" id="ed-ref-hint">Calculée selon la série, le support et l’année</small>
+            </label>
+          </div>
+
+          <div class="field-grid field-grid-3">
+            <label class="field">
+              <span>Largeur (cm)</span>
+              <input type="number" id="ed-width" min="1" max="500" inputmode="numeric" placeholder="50" />
+            </label>
+            <label class="field">
+              <span>Hauteur (cm)</span>
+              <input type="number" id="ed-height" min="1" max="500" inputmode="numeric" placeholder="50" />
+            </label>
+            <label class="field">
+              <span>Année</span>
+              <input type="number" id="ed-year" min="1950" max="2100" inputmode="numeric" placeholder="2026" />
+            </label>
+          </div>
+
+          <div class="field-grid">
+            <label class="field">
+              <span>Prix (€)</span>
+              <input type="number" id="ed-price" min="0" step="1" inputmode="numeric" placeholder="Laisser vide = sur demande" />
+              <button type="button" class="price-suggest-btn" id="ed-price-suggest" hidden></button>
+            </label>
+            <label class="field">
+              <span>Statut</span>
+              <select id="ed-status">
+                <option value="available">Disponible</option>
+                <option value="sold">Vendu</option>
+                <option value="reserved">Réservé</option>
+                <option value="private">Collection privée</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="toggle-group">
+            <label class="switch-row compact" for="ed-published">
+              <span>Visible sur le site public</span>
+              <span class="switch">
+                <input type="checkbox" id="ed-published" checked />
+                <span class="switch-track"></span>
+              </span>
+            </label>
+            <div class="hero-action-row" id="ed-hero-row">
+              <span class="hero-active-pill" id="ed-hero-active" hidden>★ Actuellement à la une sur l’accueil</span>
+              <button type="button" class="btn-outline btn-sm" id="ed-hero-set-btn">☆ Mettre à la une sur l’accueil</button>
+            </div>
+          </div>
+
+          <label class="field">
+            <span>Histoire / description (publique)</span>
+            <textarea id="ed-description" rows="3" placeholder="Optionnel — affiché dans la fiche publique de l’œuvre."></textarea>
+          </label>
+
+          <label class="field">
+            <span>Mots-clés (séparés par des virgules)</span>
+            <input type="text" id="ed-tags" placeholder="Ex. Marseille, ange, bleu, mythologie" />
+          </label>
+
+          <label class="field field-private">
+            <span>🔒 Note privée (jamais publiée sur le site)</span>
+            <textarea id="ed-private-note" rows="2" placeholder="Ex. Vendu à M. Dupont, expo galerie du Port, stockée au 2e étage…"></textarea>
+          </label>
+        </div>
+
+        <div class="editor-footer">
+          <button type="button" class="btn-danger-ghost" id="ed-delete-btn" hidden>Supprimer</button>
+          <div class="footer-right">
+            <button type="button" class="btn-outline" id="ed-cancel-btn">Annuler</button>
+            <button type="submit" class="btn-primary" id="ed-save-btn">Enregistrer</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== OUTIL DE RECADRAGE PHOTO ==================== -->
+  <div class="crop-backdrop" id="crop-backdrop" hidden>
+    <div class="crop-modal" role="dialog" aria-modal="true" aria-labelledby="crop-title">
+      <div class="crop-header">
+        <h2 id="crop-title">Recadrer la photo</h2>
+        <div class="crop-header-tools">
+          <button type="button" class="btn-outline btn-sm" id="crop-rotate-btn" title="Pivoter de 90°">↻ Pivoter</button>
+          <button type="button" class="btn-outline btn-sm" id="crop-reset-btn">Tout</button>
+        </div>
+      </div>
+
+      <div class="crop-stage" id="crop-stage">
+        <div class="crop-canvas-wrap" id="crop-canvas-wrap">
+          <img id="crop-img" src="" alt="Image à recadrer" draggable="false" />
+          <div class="crop-box" id="crop-box">
+            <div class="crop-grid" aria-hidden="true"></div>
+            <span class="crop-handle h-nw" data-handle="nw"></span>
+            <span class="crop-handle h-ne" data-handle="ne"></span>
+            <span class="crop-handle h-sw" data-handle="sw"></span>
+            <span class="crop-handle h-se" data-handle="se"></span>
+            <span class="crop-handle h-n" data-handle="n"></span>
+            <span class="crop-handle h-s" data-handle="s"></span>
+            <span class="crop-handle h-w" data-handle="w"></span>
+            <span class="crop-handle h-e" data-handle="e"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="crop-footer">
+        <span class="crop-dims" id="crop-dims"></span>
+        <div class="crop-footer-btns">
+          <button type="button" class="btn-outline" id="crop-cancel-btn">Annuler</button>
+          <button type="button" class="btn-primary" id="crop-apply-btn">Appliquer le recadrage</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SÉLECTEUR VISUEL ŒUVRE À LA UNE ==================== -->
+  <div class="modal-backdrop" id="hero-picker-backdrop" hidden>
+    <div class="picker-modal" role="dialog" aria-modal="true" aria-labelledby="hero-picker-modal-title">
+      <div class="editor-header">
+        <h2 id="hero-picker-modal-title">Choisir l’œuvre à la une</h2>
+        <button type="button" class="icon-btn" id="hero-picker-close-btn" aria-label="Fermer">
+          <svg viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18" /><line x1="18" y1="6" x2="6" y2="18" /></svg>
+        </button>
+      </div>
+      <div class="picker-search-wrap">
+        <input type="search" id="hero-picker-search" placeholder="Rechercher un titre, année, réf.…" autocomplete="off" />
+      </div>
+      <div class="picker-grid" id="hero-picker-grid"></div>
+    </div>
+  </div>
+
+  <!-- Overlay de chargement / progression -->
+  <div class="busy-overlay" id="busy-overlay" hidden>
+    <div class="busy-card">
+      <div class="spinner"></div>
+      <p id="busy-message">Chargement…</p>
+    </div>
+  </div>
+
+  <!-- Toast de retour -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

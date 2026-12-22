@@ -431,8 +431,13 @@ function renderHome() {
     .filter(Boolean)
     .join('  ·  ');
 
-  // Œuvre phare (featured ou plus récente)
-  const heroArt = state.artworks.find((a) => a.featured) || state.artworks[0];
+  // Œuvre phare (heroArtworkId explicite > featured legacy > œuvre la plus récente)
+  const heroArt =
+    (state.site.heroArtworkId
+      ? state.artworks.find((a) => a.id === state.site.heroArtworkId)
+      : null) ||
+    state.artworks.find((a) => a.featured) ||
+    state.artworks[0];
   if (heroArt) {
     const ratio = heroArt.image.width && heroArt.image.height
       ? `${heroArt.image.width} / ${heroArt.image.height}`
@@ -1251,8 +1256,8 @@ function bindEvents() {
     state.viewMode = state.viewMode === 'grid' ? 'large' : 'grid';
     const isLarge = state.viewMode === 'large';
     els.viewModeLabel.textContent = isLarge ? 'Mosaïque' : 'Grande';
-    els.viewModeIconGrid.hidden = !isLarge;
-    els.viewModeIconSingle.hidden = isLarge;
+    els.viewModeIconGrid.toggleAttribute('hidden', !isLarge);
+    els.viewModeIconSingle.toggleAttribute('hidden', isLarge);
     renderGalleryGrid();
   });
 

@@ -358,6 +358,7 @@ async function main() {
       artistName: site.artistName || 'Cuervo',
       email: site.email || 'bea@cuervo.fr',
       showPrices: Boolean(site.showPrices),
+      heroArtworkId: site.heroArtworkId || null,
       bio: Array.isArray(site.bio) ? site.bio : [],
       portrait: portraitPath,
       series: Array.isArray(site.series) ? site.series : []
