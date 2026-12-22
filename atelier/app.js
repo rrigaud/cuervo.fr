@@ -1969,6 +1969,12 @@ function setupCropper() {
 }
 
 bindEvents();
+const isLocalDev = ['localhost', '127.0.0.1'].includes(window.location.hostname);
+if (isLocalDev) {
+  els.demoBtn.hidden = false;
+  const demoHint = document.getElementById('demo-hint');
+  if (demoHint) demoHint.hidden = false;
+}
 if (new URLSearchParams(window.location.search).get('demo') === '1') {
   startDemoMode();
 }
