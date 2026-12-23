@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-23T15:12:23.337Z",
+  "generatedAt": "2026-12-23T20:47:03.568Z",
   "site": {
     "artistName": "Cuervo",
     "email": "bea@cuervo.fr",
     "showPrices": false,
-    "heroArtworkId": "96c3c410-8838-4bb1-97de-f791e21594ca",
+    "heroArtworkId": "01ebe997-992e-4b59-bbec-30b8159cfadc",
     "bio": [
       "Native de Marseille, après des études d'Art et de Photo à l'E.S.B.A.M., elle s'oriente vers le stylisme en vêtements durant une dizaine d'années, jusqu'à ce que, lassée par le jeu incessant de la mode, elle revienne à la peinture pour s'y consacrer entièrement.",
       "De 1995 à 2003 elle traitera entre hyperréalisme et abstraction, un seul thème : les moteurs de moto.",
@@ -30,6 +30,194 @@
     ]
   },
   "artworks": [
+    {
+      "id": "4fad68ea-5e30-415f-a1c3-d96bc771457e",
+      "reference": "TMIX-C-2023-11-10",
+      "title": "Subway",
+      "series": "techniques-mixtes",
+      "technique": "Techniques mixtes",
+      "support": "Châssis",
+      "year": 2023,
+      "widthCm": 46,
+      "heightCm": 61,
+      "price": 590,
+      "status": "available",
+      "featured": false,
+      "description": "",
+      "tags": [],
+      "image": {
+        "full": "assets/images/webp/4fad68ea-5e30-415f-a1c3-d96bc771457e.webp",
+        "thumb": "assets/images/webp/4fad68ea-5e30-415f-a1c3-d96bc771457e_thumb.webp",
+        "width": 1496,
+        "height": 2000,
+        "orientation": "portrait",
+        "dominantColor": "#c8c8b8"
+      },
+      "details": []
+    },
+    {
+      "id": "2ddb3705-6f06-407f-8117-711a326d1c46",
+      "reference": "TMIX-C-2024-05-10",
+      "title": "Rockstars del Médiad’atge",
+      "series": "techniques-mixtes",
+      "technique": "Techniques mixtes",
+      "support": "Châssis",
+      "year": 2024,
+      "widthCm": 43,
+      "heightCm": 58,
+      "price": 580,
+      "status": "available",
+      "featured": false,
+      "description": "Inspiré par la chanson de Cabrel",
+      "tags": [
+        "moyen-âge",
+        "rockstars",
+        "Cabrel"
+      ],
+      "image": {
+        "full": "assets/images/webp/2ddb3705-6f06-407f-8117-711a326d1c46.webp",
+        "thumb": "assets/images/webp/2ddb3705-6f06-407f-8117-711a326d1c46_thumb.webp",
+        "width": 1492,
+        "height": 2000,
+        "orientation": "portrait",
+        "dominantColor": "#585868"
+      },
+      "details": []
+    },
+    {
+      "id": "186c3c59-12d3-4bcc-99c7-9557121218c4",
+      "reference": "TMIX-C-2024-04-10",
+      "title": "Les eaux bleues du Tanganyika",
+      "series": "techniques-mixtes",
+      "technique": "Techniques mixtes",
+      "support": "Châssis",
+      "year": 2024,
+      "widthCm": 55,
+      "heightCm": 43,
+      "price": 540,
+      "status": "available",
+      "featured": false,
+      "description": "",
+      "tags": [
+        "Afrique",
+        "lac",
+        "Tanganyika"
+      ],
+      "image": {
+        "full": "assets/images/webp/186c3c59-12d3-4bcc-99c7-9557121218c4.webp",
+        "thumb": "assets/images/webp/186c3c59-12d3-4bcc-99c7-9557121218c4_thumb.webp",
+        "width": 1600,
+        "height": 1366,
+        "orientation": "landscape",
+        "dominantColor": "#181818"
+      },
+      "details": []
+    },
+    {
+      "id": "2f4b7bb9-8b7f-458a-a76a-0c33fa0640a7",
+      "reference": "TMIX-C-2024-02-10",
+      "title": "L’Atlantide",
+      "series": "techniques-mixtes",
+      "technique": "Techniques mixtes",
+      "support": "Châssis",
+      "year": 2024,
+      "widthCm": 40,
+      "heightCm": 50,
+      "price": 480,
+      "status": "available",
+      "featured": false,
+      "description": "",
+      "tags": [],
+      "image": {
+        "full": "assets/images/webp/2f4b7bb9-8b7f-458a-a76a-0c33fa0640a7.webp",
+        "thumb": "assets/images/webp/2f4b7bb9-8b7f-458a-a76a-0c33fa0640a7_thumb.webp",
+        "width": 1580,
+        "height": 2000,
+        "orientation": "portrait",
+        "dominantColor": "#585858"
+      },
+      "details": []
+    },
+    {
+      "id": "2d53d4d6-03e7-4730-bf3c-309778fcf075",
+      "reference": "TMIX-C-2024-02-30",
+      "title": "So far away",
+      "series": "techniques-mixtes",
+      "technique": "Techniques mixtes",
+      "support": "Châssis",
+      "year": 2024,
+      "widthCm": 50,
+      "heightCm": 50,
+      "price": 490,
+      "status": "available",
+      "featured": false,
+      "description": "",
+      "tags": [
+        "USA",
+        "indiens"
+      ],
+      "image": {
+        "full": "assets/images/webp/2d53d4d6-03e7-4730-bf3c-309778fcf075.webp",
+        "thumb": "assets/images/webp/2d53d4d6-03e7-4730-bf3c-309778fcf075_thumb.webp",
+        "width": 1600,
+        "height": 1556,
+        "orientation": "square",
+        "dominantColor": "#181818"
+      },
+      "details": []
+    },
+    {
+      "id": "63e70c64-e5a0-4b7a-8327-43d642de63ba",
+      "reference": "TMIX-C-2024-01-30",
+      "title": "Piranhas",
+      "series": "techniques-mixtes",
+      "technique": "Techniques mixtes",
+      "support": "Châssis",
+      "year": 2024,
+      "widthCm": 40,
+      "heightCm": 40,
+      "price": 390,
+      "status": "available",
+      "featured": false,
+      "description": "",
+      "tags": [],
+      "image": {
+        "full": "assets/images/webp/63e70c64-e5a0-4b7a-8327-43d642de63ba.webp",
+        "thumb": "assets/images/webp/63e70c64-e5a0-4b7a-8327-43d642de63ba_thumb.webp",
+        "width": 1600,
+        "height": 1580,
+        "orientation": "square",
+        "dominantColor": "#685848"
+      },
+      "details": []
+    },
+    {
+      "id": "90c8cb17-6ff9-464f-a6c9-115df1058ef8",
+      "reference": "TMIX-C-2024-01-10",
+      "title": "Le choc des Mondes",
+      "series": "techniques-mixtes",
+      "technique": "Techniques mixtes",
+      "support": "Châssis",
+      "year": 2024,
+      "widthCm": 50,
+      "heightCm": 50,
+      "price": 490,
+      "status": "available",
+      "featured": false,
+      "description": "",
+      "tags": [
+        "Mondes"
+      ],
+      "image": {
+        "full": "assets/images/webp/90c8cb17-6ff9-464f-a6c9-115df1058ef8.webp",
+        "thumb": "assets/images/webp/90c8cb17-6ff9-464f-a6c9-115df1058ef8_thumb.webp",
+        "width": 1600,
+        "height": 1645,
+        "orientation": "square",
+        "dominantColor": "#282828"
+      },
+      "details": []
+    },
     {
       "id": "16c44c4b-b4e9-492e-b615-c75b665354e4",
       "reference": "TMIX-C-2023-11-30",
@@ -224,7 +412,7 @@
       "heightCm": 40,
       "price": 390,
       "status": "available",
-      "featured": false,
+      "featured": true,
       "description": "",
       "tags": [],
       "image": {
@@ -602,7 +790,7 @@
       "heightCm": 40,
       "price": null,
       "status": "available",
-      "featured": true,
+      "featured": false,
       "description": "",
       "tags": [
         "mer",
