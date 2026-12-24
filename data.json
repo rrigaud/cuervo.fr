@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T20:47:03.568Z",
+  "generatedAt": "2026-12-24T20:44:15.883Z",
   "site": {
     "artistName": "Cuervo",
     "email": "bea@cuervo.fr",
@@ -30,6 +30,140 @@
     ]
   },
   "artworks": [
+    {
+      "id": "7f28b61f-8472-4427-a1b3-3c468c37b154",
+      "reference": "TMIX-C-2026-01-10",
+      "title": "Quatre s’en furent…",
+      "series": "techniques-mixtes",
+      "technique": "Techniques mixtes",
+      "support": "Châssis",
+      "year": 2026,
+      "widthCm": 20,
+      "heightCm": 20,
+      "price": 150,
+      "status": "available",
+      "featured": false,
+      "description": "",
+      "tags": [
+        "Quatre",
+        "4",
+        "contine"
+      ],
+      "image": {
+        "full": "assets/images/webp/7f28b61f-8472-4427-a1b3-3c468c37b154.webp",
+        "thumb": "assets/images/webp/7f28b61f-8472-4427-a1b3-3c468c37b154_thumb.webp",
+        "width": 1600,
+        "height": 1689,
+        "orientation": "square",
+        "dominantColor": "#a8b8b8"
+      },
+      "details": []
+    },
+    {
+      "id": "e4174487-aafd-49e7-8799-265c42f1856d",
+      "reference": "TMIX-C-2025-01-10",
+      "title": "La montreuse d’ours",
+      "series": "techniques-mixtes",
+      "technique": "Techniques mixtes",
+      "support": "Châssis",
+      "year": 2025,
+      "widthCm": 55,
+      "heightCm": 46,
+      "price": 540,
+      "status": "available",
+      "featured": false,
+      "description": "",
+      "tags": [
+        "ours"
+      ],
+      "image": {
+        "full": "assets/images/webp/e4174487-aafd-49e7-8799-265c42f1856d.webp",
+        "thumb": "assets/images/webp/e4174487-aafd-49e7-8799-265c42f1856d_thumb.webp",
+        "width": 1415,
+        "height": 1171,
+        "orientation": "landscape",
+        "dominantColor": "#a8a8a8"
+      },
+      "details": []
+    },
+    {
+      "id": "b7b0d3eb-2b32-40fc-9ad9-1ca0005acab4",
+      "reference": "TMIX-C-2024-12-20",
+      "title": "La maison près de la fontaine",
+      "series": "techniques-mixtes",
+      "technique": "Techniques mixtes",
+      "support": "Châssis",
+      "year": 2024,
+      "widthCm": 33,
+      "heightCm": 41,
+      "price": 390,
+      "status": "available",
+      "featured": false,
+      "description": "inspiré par la chanson de Nino Ferrer",
+      "tags": [],
+      "image": {
+        "full": "assets/images/webp/b7b0d3eb-2b32-40fc-9ad9-1ca0005acab4.webp",
+        "thumb": "assets/images/webp/b7b0d3eb-2b32-40fc-9ad9-1ca0005acab4_thumb.webp",
+        "width": 1600,
+        "height": 1975,
+        "orientation": "portrait",
+        "dominantColor": "#d8d8d8"
+      },
+      "details": []
+    },
+    {
+      "id": "736d9fb8-ea49-457e-92bc-c0f0ce78add9",
+      "reference": "TMIX-C-2024-09-20",
+      "title": "Papillon de nuit",
+      "series": "techniques-mixtes",
+      "technique": "Techniques mixtes",
+      "support": "Châssis",
+      "year": 2024,
+      "widthCm": 20,
+      "heightCm": 20,
+      "price": null,
+      "status": "available",
+      "featured": false,
+      "description": "",
+      "tags": [
+        "Papillon",
+        "nuit"
+      ],
+      "image": {
+        "full": "assets/images/webp/736d9fb8-ea49-457e-92bc-c0f0ce78add9.webp",
+        "thumb": "assets/images/webp/736d9fb8-ea49-457e-92bc-c0f0ce78add9_thumb.webp",
+        "width": 1600,
+        "height": 1554,
+        "orientation": "square",
+        "dominantColor": "#383838"
+      },
+      "details": []
+    },
+    {
+      "id": "71488d6c-9383-4487-bfd9-69ccb8c95e2b",
+      "reference": "TMIX-C-2024-10-20",
+      "title": "La fée Clochette",
+      "series": "techniques-mixtes",
+      "technique": "Techniques mixtes",
+      "support": "Châssis",
+      "year": 2024,
+      "widthCm": 20,
+      "heightCm": 20,
+      "price": 190,
+      "status": "available",
+      "featured": false,
+      "description": "série de la lune",
+      "tags": [],
+      "image": {
+        "full": "assets/images/webp/71488d6c-9383-4487-bfd9-69ccb8c95e2b.webp",
+        "thumb": "assets/images/webp/71488d6c-9383-4487-bfd9-69ccb8c95e2b_thumb.webp",
+        "width": 1600,
+        "height": 1590,
+        "orientation": "square",
+        "dominantColor": "#c8d8d8"
+      },
+      "details": []
+    },
     {
       "id": "4fad68ea-5e30-415f-a1c3-d96bc771457e",
       "reference": "TMIX-C-2023-11-10",
