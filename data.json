@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T20:44:15.883Z",
+  "generatedAt": "2026-12-25T15:35:00.900Z",
   "site": {
     "artistName": "Cuervo",
     "email": "bea@cuervo.fr",
@@ -79,10 +79,10 @@
       "image": {
         "full": "assets/images/webp/e4174487-aafd-49e7-8799-265c42f1856d.webp",
         "thumb": "assets/images/webp/e4174487-aafd-49e7-8799-265c42f1856d_thumb.webp",
-        "width": 1415,
-        "height": 1171,
+        "width": 1453,
+        "height": 1202,
         "orientation": "landscape",
-        "dominantColor": "#a8a8a8"
+        "dominantColor": "#080808"
       },
       "details": []
     },
