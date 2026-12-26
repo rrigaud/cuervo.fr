@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T15:35:00.900Z",
+  "generatedAt": "2026-12-26T14:17:24.935Z",
   "site": {
     "artistName": "Cuervo",
     "email": "bea@cuervo.fr",
@@ -30,6 +30,318 @@
     ]
   },
   "artworks": [
+    {
+      "id": "903820f7-2966-45bf-89ab-e9704dca7b78",
+      "reference": "TMIX-P-2025-12-02",
+      "title": "Dandy",
+      "series": "techniques-mixtes",
+      "technique": "Techniques mixtes",
+      "support": "Papier",
+      "year": 2025,
+      "widthCm": 20,
+      "heightCm": 20,
+      "price": 50,
+      "status": "sold",
+      "featured": false,
+      "description": "série de 20x20 Miremont",
+      "tags": [
+        "série",
+        "Miremont"
+      ],
+      "image": {
+        "full": "assets/images/webp/903820f7-2966-45bf-89ab-e9704dca7b78.webp",
+        "thumb": "assets/images/webp/903820f7-2966-45bf-89ab-e9704dca7b78_thumb.webp",
+        "width": 1600,
+        "height": 1585,
+        "orientation": "square",
+        "dominantColor": "#881818"
+      },
+      "details": []
+    },
+    {
+      "id": "6ec0fe6c-29cc-49d4-b992-80f1b7a2d782",
+      "reference": "TMIX-P-2025-12-01",
+      "title": "Frioul",
+      "series": "techniques-mixtes",
+      "technique": "Techniques mixtes",
+      "support": "Papier",
+      "year": 2025,
+      "widthCm": 20,
+      "heightCm": 20,
+      "price": 50,
+      "status": "sold",
+      "featured": false,
+      "description": "série de 20x20 Miremont",
+      "tags": [
+        "Miremont",
+        "Frioul l"
+      ],
+      "image": {
+        "full": "assets/images/webp/6ec0fe6c-29cc-49d4-b992-80f1b7a2d782.webp",
+        "thumb": "assets/images/webp/6ec0fe6c-29cc-49d4-b992-80f1b7a2d782_thumb.webp",
+        "width": 1600,
+        "height": 1564,
+        "orientation": "square",
+        "dominantColor": "#484848"
+      },
+      "details": []
+    },
+    {
+      "id": "633a2058-56b9-48ba-8337-0c8cf7bd48de",
+      "reference": "TMIX-P-2025-11-10",
+      "title": "L’oiseau qui marche",
+      "series": "techniques-mixtes",
+      "technique": "Techniques mixtes",
+      "support": "Papier",
+      "year": 2025,
+      "widthCm": 20,
+      "heightCm": 20,
+      "price": 80,
+      "status": "available",
+      "featured": false,
+      "description": "Encadrement boite 30x30",
+      "tags": [
+        "Oiseau"
+      ],
+      "image": {
+        "full": "assets/images/webp/633a2058-56b9-48ba-8337-0c8cf7bd48de.webp",
+        "thumb": "assets/images/webp/633a2058-56b9-48ba-8337-0c8cf7bd48de_thumb.webp",
+        "width": 1600,
+        "height": 1633,
+        "orientation": "square",
+        "dominantColor": "#a8a8a8"
+      },
+      "details": []
+    },
+    {
+      "id": "d45fa3ef-af20-4238-81d7-3f89e5415c76",
+      "reference": "TMIX-P-2025-11-01",
+      "title": "La Chapelle du lac",
+      "series": "techniques-mixtes",
+      "technique": "Techniques mixtes",
+      "support": "Papier",
+      "year": 2025,
+      "widthCm": 20,
+      "heightCm": 20,
+      "price": 80,
+      "status": "available",
+      "featured": false,
+      "description": "Encadré dans une boite 30x30",
+      "tags": [
+        "chapelle",
+        "lac"
+      ],
+      "image": {
+        "full": "assets/images/webp/d45fa3ef-af20-4238-81d7-3f89e5415c76.webp",
+        "thumb": "assets/images/webp/d45fa3ef-af20-4238-81d7-3f89e5415c76_thumb.webp",
+        "width": 1600,
+        "height": 1630,
+        "orientation": "square",
+        "dominantColor": "#383838"
+      },
+      "details": []
+    },
+    {
+      "id": "cc68d2f2-cc52-4ef7-9d3b-1278c236d50f",
+      "reference": "TMIX-C-2017-04-01",
+      "title": "Le Gabian du bout du quai",
+      "series": "techniques-mixtes",
+      "technique": "Techniques mixtes",
+      "support": "Châssis",
+      "year": 2017,
+      "widthCm": 20,
+      "heightCm": 20,
+      "price": 120,
+      "status": "available",
+      "featured": false,
+      "description": "",
+      "tags": [
+        "mer",
+        "Marseille",
+        "gabian"
+      ],
+      "image": {
+        "full": "assets/images/webp/cc68d2f2-cc52-4ef7-9d3b-1278c236d50f.webp",
+        "thumb": "assets/images/webp/cc68d2f2-cc52-4ef7-9d3b-1278c236d50f_thumb.webp",
+        "width": 899,
+        "height": 891,
+        "orientation": "square",
+        "dominantColor": "#685848"
+      },
+      "details": []
+    },
+    {
+      "id": "277e5ca7-f332-4f75-99d7-c3eecf841e05",
+      "reference": "TMIX-P-2017-04-10",
+      "title": "Le blues de Poseidon",
+      "series": "techniques-mixtes",
+      "technique": "Techniques mixtes",
+      "support": "Papier",
+      "year": 2017,
+      "widthCm": 30,
+      "heightCm": 30,
+      "price": 160,
+      "status": "available",
+      "featured": false,
+      "description": "",
+      "tags": [
+        "mer",
+        "Poseidon"
+      ],
+      "image": {
+        "full": "assets/images/webp/277e5ca7-f332-4f75-99d7-c3eecf841e05.webp",
+        "thumb": "assets/images/webp/277e5ca7-f332-4f75-99d7-c3eecf841e05_thumb.webp",
+        "width": 1312,
+        "height": 1311,
+        "orientation": "square",
+        "dominantColor": "#8898a8"
+      },
+      "details": []
+    },
+    {
+      "id": "5d9bb02c-54d5-4acb-84ce-7cfc9dc8cdff",
+      "reference": "TMIX-P-2024-09-10",
+      "title": "Solitaire",
+      "series": "techniques-mixtes",
+      "technique": "Techniques mixtes",
+      "support": "Papier",
+      "year": 2024,
+      "widthCm": 15,
+      "heightCm": 15,
+      "price": 60,
+      "status": "available",
+      "featured": false,
+      "description": "",
+      "tags": [
+        "arbre",
+        "solitaire",
+        "bleu"
+      ],
+      "image": {
+        "full": "assets/images/webp/5d9bb02c-54d5-4acb-84ce-7cfc9dc8cdff.webp",
+        "thumb": "assets/images/webp/5d9bb02c-54d5-4acb-84ce-7cfc9dc8cdff_thumb.webp",
+        "width": 619,
+        "height": 570,
+        "orientation": "square",
+        "dominantColor": "#181818"
+      },
+      "details": []
+    },
+    {
+      "id": "9661b429-c3b2-465a-a409-a4d810bc63b4",
+      "reference": "TMIX-C-2025-04-10",
+      "title": "La jalouse au chapeau pointu",
+      "series": "techniques-mixtes",
+      "technique": "Techniques mixtes",
+      "support": "Châssis",
+      "year": 2025,
+      "widthCm": 54,
+      "heightCm": 65,
+      "price": 610,
+      "status": "sold",
+      "featured": false,
+      "description": "",
+      "tags": [
+        "Jalouse",
+        "chapeau",
+        "Nathalie"
+      ],
+      "image": {
+        "full": "assets/images/webp/9661b429-c3b2-465a-a409-a4d810bc63b4.webp",
+        "thumb": "assets/images/webp/9661b429-c3b2-465a-a409-a4d810bc63b4_thumb.webp",
+        "width": 1600,
+        "height": 1883,
+        "orientation": "portrait",
+        "dominantColor": "#383838"
+      },
+      "details": []
+    },
+    {
+      "id": "0e3ac40f-c05f-4b85-85b2-3a1c764f73d9",
+      "reference": "TMIX-P-2026-04-20",
+      "title": "Il était un petit navire",
+      "series": "techniques-mixtes",
+      "technique": "Techniques mixtes",
+      "support": "Papier",
+      "year": 2026,
+      "widthCm": null,
+      "heightCm": null,
+      "price": 160,
+      "status": "available",
+      "featured": false,
+      "description": "",
+      "tags": [
+        "mer",
+        "bateau",
+        "fond sous marin"
+      ],
+      "image": {
+        "full": "assets/images/webp/0e3ac40f-c05f-4b85-85b2-3a1c764f73d9.webp",
+        "thumb": "assets/images/webp/0e3ac40f-c05f-4b85-85b2-3a1c764f73d9_thumb.webp",
+        "width": 1600,
+        "height": 1565,
+        "orientation": "square",
+        "dominantColor": "#b8a8c8"
+      },
+      "details": []
+    },
+    {
+      "id": "f77b1699-c629-401c-9d78-f8f56dc98595",
+      "reference": "TMIX-P-2026-03-30",
+      "title": "Au son joyeux des tambourins",
+      "series": "techniques-mixtes",
+      "technique": "Techniques mixtes",
+      "support": "Papier",
+      "year": 2026,
+      "widthCm": 40,
+      "heightCm": 40,
+      "price": 160,
+      "status": "available",
+      "featured": false,
+      "description": "",
+      "tags": [
+        "provence",
+        "tambourin"
+      ],
+      "image": {
+        "full": "assets/images/webp/f77b1699-c629-401c-9d78-f8f56dc98595.webp",
+        "thumb": "assets/images/webp/f77b1699-c629-401c-9d78-f8f56dc98595_thumb.webp",
+        "width": 1600,
+        "height": 1586,
+        "orientation": "square",
+        "dominantColor": "#282828"
+      },
+      "details": []
+    },
+    {
+      "id": "8fa7e9ee-ac6d-4966-bf0f-6002ff80f4dc",
+      "reference": "TMIX-C-2020-04-14",
+      "title": "Corsica",
+      "series": "techniques-mixtes",
+      "technique": "Techniques mixtes",
+      "support": "Châssis",
+      "year": 2020,
+      "widthCm": 40,
+      "heightCm": 40,
+      "price": null,
+      "status": "sold",
+      "featured": false,
+      "description": "",
+      "tags": [
+        "Corse",
+        "Sylvelie",
+        "Morsiglia"
+      ],
+      "image": {
+        "full": "assets/images/webp/8fa7e9ee-ac6d-4966-bf0f-6002ff80f4dc.webp",
+        "thumb": "assets/images/webp/8fa7e9ee-ac6d-4966-bf0f-6002ff80f4dc_thumb.webp",
+        "width": 1585,
+        "height": 1600,
+        "orientation": "square",
+        "dominantColor": "#c8c8c8"
+      },
+      "details": []
+    },
     {
       "id": "7f28b61f-8472-4427-a1b3-3c468c37b154",
       "reference": "TMIX-C-2026-01-10",
@@ -345,8 +657,8 @@
       "image": {
         "full": "assets/images/webp/90c8cb17-6ff9-464f-a6c9-115df1058ef8.webp",
         "thumb": "assets/images/webp/90c8cb17-6ff9-464f-a6c9-115df1058ef8_thumb.webp",
-        "width": 1600,
-        "height": 1645,
+        "width": 1005,
+        "height": 995,
         "orientation": "square",
         "dominantColor": "#282828"
       },
@@ -1752,19 +2064,22 @@
     },
     {
       "id": "84b95499-83c4-4adc-8008-728e5002d649",
-      "reference": "TMIX-C-2013-02-01",
+      "reference": "TMIX-C-2013-06-10",
       "title": "Intérieur Rouge",
       "series": "techniques-mixtes",
       "technique": "Techniques mixtes",
       "support": "Châssis",
       "year": 2013,
-      "widthCm": 88,
-      "heightCm": 115,
-      "price": 800,
+      "widthCm": 116,
+      "heightCm": 88,
+      "price": 900,
       "status": "available",
       "featured": false,
       "description": "",
-      "tags": [],
+      "tags": [
+        "rouge",
+        "intérieur"
+      ],
       "image": {
         "full": "assets/images/webp/84b95499-83c4-4adc-8008-728e5002d649.webp",
         "thumb": "assets/images/webp/84b95499-83c4-4adc-8008-728e5002d649_thumb.webp",
