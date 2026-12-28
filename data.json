@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T16:37:49.156Z",
+  "generatedAt": "2026-12-28T19:54:21.690Z",
   "site": {
     "artistName": "Cuervo",
     "email": "bea@cuervo.fr",
@@ -30,6 +30,171 @@
     ]
   },
   "artworks": [
+    {
+      "id": "46772a12-b29a-4049-a833-288cb120aebb",
+      "reference": "TMIX-C-2026-12-01",
+      "title": "Paradis des oiseaux ?",
+      "series": "techniques-mixtes",
+      "technique": "Techniques mixtes",
+      "support": "Châssis",
+      "year": 2026,
+      "widthCm": 20,
+      "heightCm": 20,
+      "price": 190,
+      "status": "available",
+      "featured": false,
+      "description": "",
+      "tags": [
+        "Oiseaux",
+        "Paradis"
+      ],
+      "image": {
+        "full": "assets/images/webp/46772a12-b29a-4049-a833-288cb120aebb.webp",
+        "thumb": "assets/images/webp/46772a12-b29a-4049-a833-288cb120aebb_thumb.webp",
+        "width": 1600,
+        "height": 1570,
+        "orientation": "square",
+        "dominantColor": "#d8d8d8"
+      },
+      "details": []
+    },
+    {
+      "id": "90752abe-0165-4ee8-b1c3-86423f695f14",
+      "reference": "TMIX-C-2026-11-01",
+      "title": "Est ce que les Papillons dorment la nuit ?",
+      "series": "techniques-mixtes",
+      "technique": "Techniques mixtes",
+      "support": "Châssis",
+      "year": 2026,
+      "widthCm": 20,
+      "heightCm": 20,
+      "price": 190,
+      "status": "available",
+      "featured": false,
+      "description": "",
+      "tags": [
+        "Papillon"
+      ],
+      "image": {
+        "full": "assets/images/webp/90752abe-0165-4ee8-b1c3-86423f695f14.webp",
+        "thumb": "assets/images/webp/90752abe-0165-4ee8-b1c3-86423f695f14_thumb.webp",
+        "width": 1600,
+        "height": 1581,
+        "orientation": "square",
+        "dominantColor": "#383838"
+      },
+      "details": []
+    },
+    {
+      "id": "ae6a067c-1549-4268-aca9-37738d230ee3",
+      "reference": "TMIX-P-2026-10-30",
+      "title": "Chateau rose sous la lune",
+      "series": "techniques-mixtes",
+      "technique": "Techniques mixtes",
+      "support": "Papier",
+      "year": 2026,
+      "widthCm": 30,
+      "heightCm": 30,
+      "price": 160,
+      "status": "available",
+      "featured": false,
+      "description": "",
+      "tags": [
+        "Lune",
+        "Chateau"
+      ],
+      "image": {
+        "full": "assets/images/webp/ae6a067c-1549-4268-aca9-37738d230ee3.webp",
+        "thumb": "assets/images/webp/ae6a067c-1549-4268-aca9-37738d230ee3_thumb.webp",
+        "width": 1600,
+        "height": 1628,
+        "orientation": "square",
+        "dominantColor": "#687878"
+      },
+      "details": []
+    },
+    {
+      "id": "ced02cc8-0b86-4020-b91a-92f1d6949653",
+      "reference": "TMIX-C-2026-10-20",
+      "title": "Inti",
+      "series": "techniques-mixtes",
+      "technique": "Techniques mixtes",
+      "support": "Châssis",
+      "year": 2026,
+      "widthCm": 20,
+      "heightCm": 20,
+      "price": 190,
+      "status": "available",
+      "featured": false,
+      "description": "",
+      "tags": [
+        "Pérou",
+        "dieu soleil"
+      ],
+      "image": {
+        "full": "assets/images/webp/ced02cc8-0b86-4020-b91a-92f1d6949653.webp",
+        "thumb": "assets/images/webp/ced02cc8-0b86-4020-b91a-92f1d6949653_thumb.webp",
+        "width": 1600,
+        "height": 1581,
+        "orientation": "square",
+        "dominantColor": "#283838"
+      },
+      "details": []
+    },
+    {
+      "id": "f436359c-2a20-465e-bfa2-d49bf94bf55d",
+      "reference": "TMIX-C-2026-10-10",
+      "title": "Depuis le Danube",
+      "series": "techniques-mixtes",
+      "technique": "Techniques mixtes",
+      "support": "Châssis",
+      "year": 2026,
+      "widthCm": 27,
+      "heightCm": 41,
+      "price": 330,
+      "status": "available",
+      "featured": false,
+      "description": "après un séjour à Vienne ,et une balade en bateau sur le Danube",
+      "tags": [
+        "Vienne"
+      ],
+      "image": {
+        "full": "assets/images/webp/f436359c-2a20-465e-bfa2-d49bf94bf55d.webp",
+        "thumb": "assets/images/webp/f436359c-2a20-465e-bfa2-d49bf94bf55d_thumb.webp",
+        "width": 1295,
+        "height": 2000,
+        "orientation": "portrait",
+        "dominantColor": "#585848"
+      },
+      "details": []
+    },
+    {
+      "id": "db7cb114-72a9-473d-b349-8cd4ffcf9e5c",
+      "reference": "TMIX-C-2026-05-10",
+      "title": "Chez Hundertwasser",
+      "series": "techniques-mixtes",
+      "technique": "Techniques mixtes",
+      "support": "Châssis",
+      "year": 2026,
+      "widthCm": 27,
+      "heightCm": 34,
+      "price": 290,
+      "status": "available",
+      "featured": false,
+      "description": "inspiré par l’architecte et peintre Autrichien,après un séjour à Vienne",
+      "tags": [
+        "Vienne"
+      ],
+      "image": {
+        "full": "assets/images/webp/db7cb114-72a9-473d-b349-8cd4ffcf9e5c.webp",
+        "thumb": "assets/images/webp/db7cb114-72a9-473d-b349-8cd4ffcf9e5c_thumb.webp",
+        "width": 1542,
+        "height": 2000,
+        "orientation": "portrait",
+        "dominantColor": "#383838"
+      },
+      "details": []
+    },
     {
       "id": "ee7f6a0e-dcaf-4dfe-a875-2e7315180eb4",
       "reference": "TMIX-P-2025-12-14",
@@ -642,7 +807,7 @@
       "year": 2026,
       "widthCm": 20,
       "heightCm": 20,
-      "price": 150,
+      "price": 190,
       "status": "available",
       "featured": false,
       "description": "",
@@ -723,7 +888,7 @@
       "year": 2024,
       "widthCm": 20,
       "heightCm": 20,
-      "price": null,
+      "price": 190,
       "status": "available",
       "featured": false,
       "description": "",
