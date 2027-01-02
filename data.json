@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T19:54:21.690Z",
+  "generatedAt": "2027-01-02T14:50:10.864Z",
   "site": {
     "artistName": "Cuervo",
     "email": "bea@cuervo.fr",
@@ -808,7 +808,7 @@
       "widthCm": 20,
       "heightCm": 20,
       "price": 190,
-      "status": "available",
+      "status": "sold",
       "featured": false,
       "description": "",
       "tags": [
